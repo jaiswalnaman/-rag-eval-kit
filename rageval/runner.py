@@ -33,7 +33,6 @@ ALL_SETUPS = [
     "dense-minilm",
     "dense-bge-small-chunk128",
     "dense-bge-small-chunk256",
-    "dense-minilm-chunk256",
     "hybrid-bm25+dense-bge-small",
     "hybrid-bm25+dense-minilm",
 ]

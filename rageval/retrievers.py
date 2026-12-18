@@ -93,7 +93,13 @@ class DenseRetriever:
                     owner.append(i)
         else:
             texts, owner = list(docs), list(range(len(docs)))
-        vecs = np.array(list(self.model.passage_embed(texts, batch_size=self.batch_size)), dtype=np.float32)
+        # Embed in length order so each batch pads to similar lengths (less wasted compute), then restore order.
+        order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+        sorted_vecs = np.array(
+            list(self.model.passage_embed([texts[i] for i in order], batch_size=self.batch_size)), dtype=np.float32
+        )
+        vecs = np.empty_like(sorted_vecs)
+        vecs[order] = sorted_vecs
         vecs /= np.linalg.norm(vecs, axis=1, keepdims=True) + 1e-12
         self.vecs = vecs
         self.owner = np.array(owner)

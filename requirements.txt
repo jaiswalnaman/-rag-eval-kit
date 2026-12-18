@@ -1,0 +1,5 @@
+fastembed==0.10.0
+numpy>=1.26
+rank_bm25>=0.2.2
+tiktoken>=0.7
+pytest>=8
